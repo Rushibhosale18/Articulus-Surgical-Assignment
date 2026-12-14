@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articulus C++ Graphics Assignment — Companion Showcase &amp; Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" stroke-dasharray="3 2" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Articulus C++</span>
+          <span class="brand-sub">Graphics &amp; Geometry</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="rasterization" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          <span>Circle Rasterization</span>
+        </button>
+        <button class="nav-item" data-view="best-fit-circle" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="7" cy="6" r="1.5" fill="currentColor"/><circle cx="18" cy="7" r="1.5" fill="currentColor"/><circle cx="19" cy="15" r="1.5" fill="currentColor"/><circle cx="8" cy="19" r="1.5" fill="currentColor"/></svg>
+          <span>Best-Fit Circle</span>
+        </button>
+        <button class="nav-item" data-view="best-fit-ellipse" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="5" transform="rotate(-28 12 12)"/></svg>
+          <span>Best-Fit Ellipse</span>
+        </button>
+        <button class="nav-item" data-view="algorithms" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="12" r="2"/></svg>
+          <span>Algorithm Details</span>
+        </button>
+        <button class="nav-item" data-view="testing" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+          <span>Testing Results</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="notice-pill">
+          <span class="dot-live"></span>
+          <span>Companion Showcase UI</span>
+        </div>
+        <p class="sidebar-note">
+          Interactive demos run in-browser via JavaScript to illustrate the native Win32 C++ / OpenGL algorithms. They do not remotely control the desktop executables.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="viewTitle" class="page-title">Project Dashboard</h1>
+            <p id="viewSubtitle" class="page-subtitle">Articulus Software Engineer (C++) Technical Assignment — Showcase &amp; Documentation</p>
+          </div>
+        </div>
+        <div class="topbar-badges">
+          <span class="badge badge-blue">MSVC v145 · Win32</span>
+          <span class="badge badge-purple">OpenGL + GLUT</span>
+          <span class="badge badge-green">0 Warnings /W4</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VIEW 1: DASHBOARD OVERVIEW -->
+        <section id="view-dashboard" class="view active">
+          <div class="banner-info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div>
+              <strong>Companion Showcase &amp; Documentation Dashboard:</strong> Native Win32 executables (<code>Problem1_CircleRasterization.exe</code> and <code>Problem2_BestFitCircle.exe</code>) run standalone via OpenGL/GLUT. Interactive canvases in this web app mirror the C++ algorithms in JavaScript for review and exploration.
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Grid Resolution</span>
+              <span class="stat-value">20 &times; 20</span>
+              <span class="stat-meta">400 decoupled logical points</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Build Status</span>
+              <span class="stat-value text-green">4 / 4 Pass</span>
+              <span class="stat-meta">Debug &amp; Release Win32 (0 warnings)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Live GUI Tests</span>
+              <span class="stat-value text-blue">12 / 12 Pass</span>
+              <span class="stat-meta">Mouse, keyboard &amp; error guards</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Dependencies</span>
+              <span class="stat-value">Zero 3rd-Party</span>
+              <span class="stat-meta">Original C++ + supplied GLUT32</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Project Overview &amp; Architecture</h2>
+              <span class="tag">Separation of Concerns</span>
+            </div>
+            <p class="lead">
+              Built on top of the supplied Visual Studio <code>Canvas</code> skeleton, the solution cleanly separates geometry and numerical solvers from OpenGL/GLUT rendering. Shared modules live in <code>Common/</code> while each runnable Win32 application resides in its own project target.
+            </p>
+            <div class="arch-pills">
+              <div class="arch-item"><strong>Common/Canvas</strong><span>GLUT callbacks, mouse-motion hook, antialiasing &amp; HUD primitives</span></div>
+              <div class="arch-item"><strong>Common/GridModel</strong><span>20&times;20 layout, resize preservation, hit detection</span></div>
+              <div class="arch-item"><strong>Common/GeometryUtils</strong><span>Euclidean distance, angle wrap, finiteness checks</span></div>
+              <div class="arch-item"><strong>Extra_Credit/EllipseFitter</strong><span>Constrained 3&times;3 direct least-squares ellipse solver</span></div>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+              </div>
+              <h3>Problem 1: Circle Rasterization</h3>
+              <p>Click-and-drag from an un-snapped center to preview a circle. On release, adaptive angular-sector selection highlights the closest circumference points in blue and draws thin red inner/outer bounding circles.</p>
+              <button class="btn btn-primary" data-jump="rasterization" type="button">Explore Rasterizer</button>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14" opacity="0.5"/></svg>
+              </div>
+              <h3>Problem 2: Best-Fit Circle</h3>
+              <p>Click grid points to toggle gray/blue selection, then press <code>G</code> to solve the centered 3&times;3 normal equations via partial-pivoting Gaussian elimination. Safely rejects collinear and insufficient selections.</p>
+              <button class="btn btn-primary" data-jump="best-fit-circle" type="button">Explore Circle Fit</button>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="5" transform="rotate(-25 12 12)"/></svg>
+              </div>
+              <h3>Extra Credit: Best-Fit Ellipse</h3>
+              <p>Press <code>E</code> in Problem 2 to solve a constrained 3&times;3 scatter eigensystem enforcing <code>4ac - b&sup2; &gt; 0</code>, extracting center, semi-major/semi-minor axes, and rotation angle.</p>
+              <button class="btn btn-secondary" data-jump="best-fit-ellipse" type="button">Explore Ellipse Fit</button>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Algorithm Highlights</h3>
+                <button class="link-btn" data-jump="algorithms" type="button">Full Details &rarr;</button>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Adaptive Angular Sectors:</strong> Scales sector count from 16 to 360 (<code>0.5 &times; spacing</code> arc) with a <code>0.75 &times; spacing</code> radial cap so interior points are never chosen.</li>
+                <li><strong>Centroid &amp; RMS Conditioning:</strong> Translating and scaling coordinates before building normal equations prevents 10<sup>11</sup> condition-number blowups.</li>
+                <li><strong>Zero-Dependency Linear Algebra:</strong> Custom 3&times;3 partial-pivoting solver, 3&times;3 Gauss-Jordan inversion, and analytic cubic root finder.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Verified Testing Status</h3>
+                <button class="link-btn" data-jump="testing" type="button">View Screenshots &rarr;</button>
+              </div>
+              <ul class="clean-list">
+                <li><strong>MSVC Build (<code>v145</code>, Win32):</strong> Both <code>Debug</code> and <code>Release</code> targets compiled with 0 warnings and 0 errors.</li>
+                <li><strong>Live Win32 GUI Verification:</strong> Mouse dragging, point toggling, <code>G</code>, <code>E</code>, <code>C</code>, <code>ESC</code>, and collinearity error banners verified on real OpenGL windows.</li>
+                <li><strong>Automated Math Suite:</strong> <code>Tests/verify_algorithms.py</code> verified 400-point geometry and edge cases.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PROBLEM 1 SIMULATOR -->
+        <section id="view-rasterization" class="view">
+          <div class="sim-layout">
+            <div class="card canvas-card">
+              <div class="card-header">
+                <h2>Interactive Circle Rasterization (JS Simulation)</h2>
+                <span class="badge badge-blue">Mirrors CircleRasterizer.cpp</span>
+              </div>
+              <p class="sim-hint">Left-click and drag on the 20&times;20 grid below to define an un-snapped center and radius.</p>
+              <div class="canvas-stage">
+                <canvas id="p1Canvas" width="520" height="520"></canvas>
+              </div>
+              <div class="sim-actions">
+                <button id="p1SampleBtn" class="btn btn-primary" type="button">Run Sample Circle</button>
+                <button id="p1ResetBtn" class="btn btn-ghost" type="button">Reset Grid (C)</button>
+              </div>
+            </div>
+
+            <div class="sim-sidebar">
+              <div class="card">
+                <h3>Live Rasterization Metrics</h3>
+                <dl class="metrics-list">
+                  <div><dt>Center (x, y)</dt><dd id="p1Center">—</dd></div>
+                  <div><dt>Original Radius</dt><dd id="p1Radius">—</dd></div>
+                  <div><dt>Selected Blue Points</dt><dd id="p1Count">0</dd></div>
+                  <div><dt>Inner Radius (red)</dt><dd id="p1Inner">—</dd></div>
+                  <div><dt>Outer Radius (red)</dt><dd id="p1Outer">—</dd></div>
+                </dl>
+              </div>
+              <div class="card">
+                <h3>Native C++ Controls</h3>
+                <ul class="controls-list">
+                  <li><kbd>Drag LMB</kbd><span>Define center &amp; preview radius</span></li>
+                  <li><kbd>Release</kbd><span>Rasterize &amp; draw red bounds</span></li>
+                  <li><kbd>C</kbd><span>Clear circle &amp; restore 400 gray points</span></li>
+                  <li><kbd>ESC</kbd><span>Exit OpenGL application</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PROBLEM 2 CIRCLE FIT SIMULATOR -->
+        <section id="view-best-fit-circle" class="view">
+          <div class="sim-layout">
+            <div class="card canvas-card">
+              <div class="card-header">
+                <h2>Interactive Best-Fit Circle (JS Simulation)</h2>
+                <span class="badge badge-purple">Mirrors CircleFitter.cpp</span>
+              </div>
+              <p class="sim-hint">Click grid dots to toggle gray/blue selection, then press <strong>Fit Circle (G)</strong>.</p>
+              <div class="canvas-stage">
+                <canvas id="p2Canvas" width="520" height="520"></canvas>
+              </div>
+              <div class="sim-actions">
+                <button id="p2FitBtn" class="btn btn-primary" type="button">Fit Circle (G)</button>
+                <button id="p2PresetCircleBtn" class="btn btn-secondary" type="button">Load Circle Sample</button>
+                <button id="p2PresetCollinearBtn" class="btn btn-ghost" type="button">Test Collinear Error</button>
+                <button id="p2ClearBtn" class="btn btn-ghost" type="button">Clear (C)</button>
+              </div>
+            </div>
+
+            <div class="sim-sidebar">
+              <div class="card">
+                <h3>Least-Squares Circle Output</h3>
+                <div id="p2ErrorBox" class="error-banner hidden" role="alert"></div>
+                <dl class="metrics-list">
+                  <div><dt>Selected Points</dt><dd id="p2Count">0 / 400</dd></div>
+                  <div><dt>Fitted Center</dt><dd id="p2Center">—</dd></div>
+                  <div><dt>Fitted Radius</dt><dd id="p2Radius">—</dd></div>
+                  <div><dt>RMS Residual</dt><dd id="p2Rms">—</dd></div>
+                </dl>
+              </div>
+              <div class="card">
+                <h3>Validation Rules Enforced</h3>
+                <ul class="clean-list">
+                  <li>Rejects fewer than 3 distinct points (<code>0</code>, <code>1</code>, <code>2</code>).</li>
+                  <li>Deduplicates repeated coordinates before solving.</li>
+                  <li>Detects collinear / near-collinear points via partial-pivoting tolerance.</li>
+                  <li>Verifies <code>r&sup2; &gt; 0</code> and finite recovered parameters.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: EXTRA CREDIT ELLIPSE FIT SIMULATOR -->
+        <section id="view-best-fit-ellipse" class="view">
+          <div class="sim-layout">
+            <div class="card canvas-card">
+              <div class="card-header">
+                <h2>Extra Credit: Best-Fit Ellipse (JS Simulation)</h2>
+                <span class="badge badge-green">Mirrors EllipseFitter.cpp</span>
+              </div>
+              <p class="sim-hint">Click at least 5 non-collinear grid points, then click <strong>Fit Ellipse (E)</strong>.</p>
+              <div class="canvas-stage">
+                <canvas id="eCanvas" width="520" height="520"></canvas>
+              </div>
+              <div class="sim-actions">
+                <button id="eFitBtn" class="btn btn-primary" type="button">Fit Ellipse (E)</button>
+                <button id="ePresetBtn" class="btn btn-secondary" type="button">Load Rotated Ellipse</button>
+                <button id="eClearBtn" class="btn btn-ghost" type="button">Clear (C)</button>
+              </div>
+            </div>
+
+            <div class="sim-sidebar">
+              <div class="card">
+                <h3>Constrained Ellipse Output</h3>
+                <div id="eErrorBox" class="error-banner hidden" role="alert"></div>
+                <dl class="metrics-list">
+                  <div><dt>Selected Points</dt><dd id="eCount">0 / 400</dd></div>
+                  <div><dt>Center (x, y)</dt><dd id="eCenter">—</dd></div>
+                  <div><dt>Semi-Major (a)</dt><dd id="eMajor">—</dd></div>
+                  <div><dt>Semi-Minor (b)</dt><dd id="eMinor">—</dd></div>
+                  <div><dt>Rotation Angle</dt><dd id="eAngle">—</dd></div>
+                </dl>
+              </div>
+              <div class="card">
+                <h3>Conic Constraint</h3>
+                <p class="lead">
+                  Fits <code>ax&sup2; + bxy + cy&sup2; + dx + ey + f = 0</code> subject to <code>4ac &minus; b&sup2; &gt; 0</code> using block scatter reduction <code>M = C<sub>1</sub><sup>&minus;1</sup>(S<sub>1</sub> &minus; S<sub>2</sub> S<sub>3</sub><sup>&minus;1</sup> S<sub>2</sub><sup>T</sup>)</code> and cubic eigensolution.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ALGORITHM DETAILS -->
+        <section id="view-algorithms" class="view">
+          <div class="algo-grid">
+            <article class="card">
+              <div class="card-header">
+                <h3>1. Logical Grid &amp; Coordinate Mapping</h3>
+                <span class="tag">GridModel &amp; Canvas</span>
+              </div>
+              <p>The 20&times;20 grid is decoupled from pixel sizes. Given canvas dimensions and top/bottom HUD padding, spacing is computed as:</p>
+              <pre class="code-block">spacing = min(width, availHeight) / (max(GRID_ROWS, GRID_COLUMNS) + 1)</pre>
+              <p>Mouse events and <code>GridModel</code> use top-left origin (<code>+Y</code> down). <code>Canvas</code> applies <code>glY = _height - cy</code> once inside drawing primitives, preventing double-inversion bugs and maintaining 1:1 square grids across window resizes.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>2. Angular-Sector Circle Rasterization</h3>
+                <span class="tag">Problem 1</span>
+              </div>
+              <p>Divides <code>[0, 2&pi;)</code> into <code>N = clamp(ceil(2&pi;R / (0.5&middot;s)), 16, 360)</code> sectors, filters candidates by radial error <code>|d<sub>i</sub> &minus; R| &le; 0.75&middot;s</code> (covering a cell's half-diagonal <code>(&radic;2 / 2)&middot;s &asymp; 0.707&middot;s</code>), picks the closest point per sector, and deduplicates indices.</p>
+              <pre class="code-block">r_inner = min(dist(p_i, center)),  r_outer = max(dist(p_i, center))</pre>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>3. Algebraic Least-Squares Circle Fit</h3>
+                <span class="tag">Problem 2</span>
+              </div>
+              <p>Translates unique points by centroid <code>(x&#772;, y&#772;)</code> and scales by RMS spread <code>s</code> before solving the 3&times;3 normal equations for <code>u&sup2; + v&sup2; + A'u + B'v + C' = 0</code> via Gaussian elimination with partial pivoting.</p>
+              <pre class="code-block">a' = -A'/2,  b' = -B'/2,  r'^2 = (A'^2 + B'^2)/4 - C'</pre>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>4. Direct Constrained Ellipse Fit</h3>
+                <span class="tag">Extra Credit</span>
+              </div>
+              <p>Splits design matrix into quadratic <code>D<sub>1</sub> = [u&sup2;, uv, v&sup2;]</code> and linear <code>D<sub>2</sub> = [u, v, 1]</code> blocks, eliminates linear parameters via <code>T = &minus;S<sub>3</sub><sup>&minus;1</sup> S<sub>2</sub><sup>T</sup></code>, solves the cubic characteristic polynomial of <code>C<sub>1</sub><sup>&minus;1</sup>(S<sub>1</sub> + S<sub>2</sub> T)</code>, and picks the eigenvector enforcing <code>4ac &minus; b&sup2; &gt; 0</code>.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 6: TESTING RESULTS & SCREENSHOT GALLERY -->
+        <section id="view-testing" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Verified Build &amp; Live GUI Test Results</h2>
+              <span class="badge badge-green">All Mandatory &amp; Extra Credit Verified</span>
+            </div>
+            <div class="table-wrap">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>Test Case</th>
+                    <th>Target</th>
+                    <th>Observed Output</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Debug &amp; Release Build (Win32, /W4)</td>
+                    <td>Problem 1 &amp; Problem 2</td>
+                    <td>0 errors, 0 warnings; <code>glut32.dll</code> copied by post-build</td>
+                    <td><span class="status-pill pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td>Problem 1 Drag Preview &amp; Rasterization</td>
+                    <td><code>Problem1_CircleRasterization.exe</code></td>
+                    <td>Center <code>(345, 290)</code>, R <code>162.816</code>, 49 blue pts, Inner <code>144.997</code>, Outer <code>180.258</code></td>
+                    <td><span class="status-pill pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td>Problem 1 Second Circle &amp; <code>C</code> Reset</td>
+                    <td><code>Problem1_CircleRasterization.exe</code></td>
+                    <td>Previous circle cleared; <code>C</code> restored 400 gray points; <code>ESC</code> exited cleanly</td>
+                    <td><span class="status-pill pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td>Problem 2 Invalid / Collinear Guards</td>
+                    <td><code>Problem2_BestFitCircle.exe</code></td>
+                    <td>Safely rejected 0, 1, 2, and 3 collinear points with red HUD &amp; <code>stderr</code> banner</td>
+                    <td><span class="status-pill pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td>Problem 2 Best-Fit Circle (<code>G</code>)</td>
+                    <td><code>Problem2_BestFitCircle.exe</code></td>
+                    <td>16 points &rarr; Center <code>(300, 334)</code>, Radius <code>137.277</code>, RMS <code>4.82044</code></td>
+                    <td><span class="status-pill pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td>Extra Credit Best-Fit Ellipse (<code>E</code>)</td>
+                    <td><code>Problem2_BestFitCircle.exe</code></td>
+                    <td>13 points &rarr; Center <code>(314.19, 336.93)</code>, Axes <code>(189.46, 100.22)</code>, <code>138.07 deg</code></td>
+                    <td><span class="status-pill pass">Pass</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Genuine Win32 OpenGL Application Screenshots</h2>
+              <span class="tag">Click any image to inspect full-size</span>
+            </div>
+            <div id="galleryGrid" class="gallery-grid">
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem1_Initial_Grid.png" data-caption="Problem 1 — Initial 20x20 Grid (400 gray points on dark navy canvas)">
+                <img src="../Documentation/Screenshots/Problem1_Initial_Grid.png" alt="Problem 1 initial 20x20 grid" loading="lazy" />
+                <figcaption>Problem 1: Initial Grid</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem1_Dragging_Preview.png" data-caption="Problem 1 — Smooth live preview circle while dragging with un-snapped center">
+                <img src="../Documentation/Screenshots/Problem1_Dragging_Preview.png" alt="Problem 1 dragging preview circle" loading="lazy" />
+                <figcaption>Problem 1: Dragging Preview</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem1_Circle_Rasterization.png" data-caption="Problem 1 — Final rasterization: blue points, thick blue original circle, thin red inner/outer circles">
+                <img src="../Documentation/Screenshots/Problem1_Circle_Rasterization.png" alt="Problem 1 circle rasterization" loading="lazy" />
+                <figcaption>Problem 1: Circle Rasterization</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem1_Second_Circle_Reset.png" data-caption="Problem 1 — Drawing a new circle automatically resets previous geometry">
+                <img src="../Documentation/Screenshots/Problem1_Second_Circle_Reset.png" alt="Problem 1 second circle reset" loading="lazy" />
+                <figcaption>Problem 1: Second Circle Reset</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem2_Initial_Grid.png" data-caption="Problem 2 — Initial 20x20 interactive selection grid">
+                <img src="../Documentation/Screenshots/Problem2_Initial_Grid.png" alt="Problem 2 initial grid" loading="lazy" />
+                <figcaption>Problem 2: Initial Grid</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem2_Error_Handling.png" data-caption="Problem 2 — Collinear 3-point input safely rejected with red HUD error banner">
+                <img src="../Documentation/Screenshots/Problem2_Error_Handling.png" alt="Problem 2 collinear error handling" loading="lazy" />
+                <figcaption>Problem 2: Collinear Error Guard</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem2_Best_Fit_Circle.png" data-caption="Problem 2 — Least-squares best-fit circle with center, radius and RMS residual">
+                <img src="../Documentation/Screenshots/Problem2_Best_Fit_Circle.png" alt="Problem 2 best-fit circle" loading="lazy" />
+                <figcaption>Problem 2: Best-Fit Circle</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/Problem2_After_Clear.png" data-caption="Problem 2 — Cleared state after pressing C">
+                <img src="../Documentation/Screenshots/Problem2_After_Clear.png" alt="Problem 2 after clear" loading="lazy" />
+                <figcaption>Problem 2: Cleared State (C)</figcaption>
+              </figure>
+              <figure class="shot-card" data-src="../Documentation/Screenshots/ExtraCredit_Best_Fit_Ellipse.png" data-caption="Extra Credit — Constrained direct least-squares rotated ellipse (E)">
+                <img src="../Documentation/Screenshots/ExtraCredit_Best_Fit_Ellipse.png" alt="Extra credit best-fit ellipse" loading="lazy" />
+                <figcaption>Extra Credit: Best-Fit Ellipse</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
